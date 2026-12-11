@@ -313,6 +313,16 @@ function PANEL:Init()
 		end
 		moveSpeed:SetCookieName( "iconeditor_movespeed" )
 
+		local sharpen = settings:Add( "DNumSlider" )
+		sharpen:SetText( "Sharpen Amount" )
+		sharpen:Dock( TOP )
+		sharpen:DockMargin( 0, 0, 0, 3 )
+		sharpen:SetZPos( 99 )
+		sharpen:SetMinMax( 0, 10 )
+		sharpen:SetDark( true )
+		sharpen:SetDecimals( 0 )
+		sharpen:SetConVar( "spawnicon_sharpen" )
+
 		local angle = settings:Add( "DTextEntry" )
 		angle:SetTooltip( "Entity Angles" )
 		angle:Dock( TOP )
@@ -369,7 +379,9 @@ function PANEL:Init()
 				pos = self.ModelPanel:GetCamPos(),
 				ang = self.ModelPanel:GetLookAng(),
 				fov = self.ModelPanel:GetFOV(),
-				mdl_ang = self.ModelPanel:GetEntity():GetAngles()
+				mdl_ang = self.ModelPanel:GetEntity():GetAngles(),
+				light_box = self.ModelPanel.DirectionalLight,
+				local_lights = self.ModelPanel.LocalLights,
 			} ) ) end
 
 			local paste = copypaste_cam:Add( "DTextEntry" )
@@ -383,6 +395,8 @@ function PANEL:Init()
 					self.ModelPanel:SetLookAng( tabl.ang )
 					self.ModelPanel:SetFOV( tabl.fov )
 					self.ModelPanel:GetEntity():SetAngles( tabl.mdl_ang )
+					self.ModelPanel.DirectionalLight = tabl.light_box
+					self.ModelPanel.LocalLights = tabl.local_lights
 				end
 				p:SetText( "" )
 			end
