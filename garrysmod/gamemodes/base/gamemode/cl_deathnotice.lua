@@ -54,6 +54,7 @@ killicon.AddAlias( "prop_vehicle_jeep_old", "prop_physics" )
 killicon.AddAlias( "prop_vehicle_apc", "prop_physics" )
 killicon.AddAlias( "prop_vehicle_prisoner_pod", "prop_physics" )
 killicon.AddAlias( "prop_vehicle_airboat", "prop_physics" )
+killicon.AddAlias( "item_item_crate", "prop_physics" )
 
 local function HandleAchievements( victimType )
 
