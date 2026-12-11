@@ -290,5 +290,21 @@
 			"replicate"	"0"
 			"singleplayer" "1"
 		}
+
+		31
+		{
+			"name"		"skill"
+			"text"		"sandbox_difficulty"
+			"help"		"Affects how much damage NPCs do to players and vice versa."
+			"type"		"choice"
+			"dontcreate"	"1"
+			"singleplayer" "1"
+			"choices"
+			{
+				"0"	{ value "1" text "difficulty.easy" }
+				"1"	{ value "2" text "difficulty.normal" }
+				"2"	{ value "3" text "difficulty.hard" }
+			}
+		}
 	}
 }
