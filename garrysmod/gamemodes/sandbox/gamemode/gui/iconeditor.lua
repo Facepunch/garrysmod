@@ -741,7 +741,7 @@ function PANEL:FillAnimations( ent, filter )
 		skinSlider:SetMinMax( 0, ent:SkinCount() - 1 )
 		skinSlider:SetValue( ent:GetSkin() )
 		skinSlider.OnValueChanged = function( s, newVal )
-			newVal = math.Round( newVal )
+			newVal = math.floor( newVal )
 
 			ent:SetSkin( newVal )
 
@@ -771,7 +771,7 @@ function PANEL:FillAnimations( ent, filter )
 		bgSlider:SetValue( ent:GetBodygroup( k ) )
 		bgSlider.BodyGroupID = k
 		bgSlider.OnValueChanged = function( s, newVal )
-			newVal = math.Round( newVal )
+			newVal = math.floor( newVal )
 
 			ent:SetBodygroup( s.BodyGroupID, newVal )
 
