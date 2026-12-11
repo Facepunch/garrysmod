@@ -205,3 +205,10 @@
 	fademindist(float) : "Start Fade Dist/Pixels" : 400 : "Distance at which the prop starts to fade."
 	fademaxdist(float) : "End Fade Dist/Pixels" : 1200 : "Maximum distance at which the prop is visible."
 ]
+
+@PointClass base(Weapon) studio("models/weapons/w_physics.mdl") = weapon_physgun : "Physics Gun (Garry's Mod)" []
+@PointClass base(Weapon) studio("models/weapons/w_medkit.mdl") = weapon_medkit: "Portable Medkit (Garry's Mod)" []
+
+// Sandbox-derived only
+@PointClass base(Weapon) studio("models/weapons/w_toolgun.mdl") = gmod_tool : "Garry's Mod Tool Gun. Only available in Sandbox-derived gamemodes." []
+@PointClass base(Weapon) studio("models/MaxOfS2D/camera.mdl") = gmod_camera : "Garry's Mod Camera (Weapon). Only available in Sandbox-derived gamemodes." []
