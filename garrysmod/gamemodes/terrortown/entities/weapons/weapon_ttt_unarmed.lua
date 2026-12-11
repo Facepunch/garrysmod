@@ -53,10 +53,6 @@ function SWEP:Reload()
 end
 
 function SWEP:Deploy()
-   if SERVER and IsValid(self:GetOwner()) then
-      self:GetOwner():DrawViewModel(false)
-   end
-
    self:DrawShadow(false)
 
    return true
@@ -64,6 +60,10 @@ end
 
 function SWEP:Holster()
    return true
+end
+
+function SWEP:ShouldDrawViewModel()
+   return false
 end
 
 function SWEP:DrawWorldModel()
