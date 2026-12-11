@@ -18,8 +18,8 @@ ENT.MaxSize = 128
 
 function ENT:SetupDataTables()
 
-	self:NetworkVar( "Float", 0, "BallSize", { KeyName = "ballsize", Edit = { type = "Float", min = self.MinSize, max = self.MaxSize, order = 1 } } )
-	self:NetworkVar( "Vector", 0, "BallColor", { KeyName = "ballcolor", Edit = { type = "VectorColor", order = 2 } } )
+	self:NetworkVar( "Float", 0, "BallSize", { KeyName = "ballsize", Edit = { title = "Size", type = "Float", min = self.MinSize, max = self.MaxSize, order = 1 } } )
+	self:NetworkVar( "Vector", 0, "BallColor", { KeyName = "ballcolor", Edit = { title = "Color", type = "VectorColor", order = 2 } } )
 
 	if ( SERVER ) then
 		self:NetworkVarNotify( "BallSize", self.OnBallSizeChanged )
