@@ -94,6 +94,13 @@
 						<label for="ServerSettings_check_{{s.name}}" ng-Localize="s.text"></label>
 					</div>
 
+					<div class='control' ng-repeat="s in ServerSettings.Choices" ng-show="MaxPlayers > 1 || s.Singleplayer">
+						<label for="ServerSettings_choice_{{s.name}}" ng-Localize="s.text"></label>
+						<select id="ServerSettings_choice_{{s.name}}" ng-model="s.Value">
+							<option ng-repeat="choice in s.choices" value="{{choice.value}}" ng-Localize="choice.text"></option>
+						</select>
+					</div>
+
 				</div>
 
 

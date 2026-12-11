@@ -176,15 +176,17 @@ function ControllerNewGame( $scope, $element, $rootScope, $location, $filter )
 			{
 				lua.Run( 'RunConsoleCommand( %s, %s )', $scope.ServerSettingsSaved.Numeric[ k ].name, String( $scope.ServerSettingsSaved.Numeric[ k ].Value ) );
 			}
-
 			for ( var k in $scope.ServerSettingsSaved.Text )
 			{
 				lua.Run( 'RunConsoleCommand( %s, %s )', $scope.ServerSettingsSaved.Text[ k ].name, $scope.ServerSettingsSaved.Text[ k ].Value );
 			}
-
 			for ( var k in $scope.ServerSettingsSaved.CheckBox )
 			{
 				lua.Run( 'RunConsoleCommand( %s, %s )', $scope.ServerSettingsSaved.CheckBox[ k ].name, $scope.ServerSettingsSaved.CheckBox[ k ].Value ? "1" : "0" );
+			}
+			for ( var k in $scope.ServerSettingsSaved.Choices )
+			{
+				lua.Run( 'RunConsoleCommand( %s, %s )', $scope.ServerSettingsSaved.Choices[ k ].name, String( $scope.ServerSettingsSaved.Choices[ k ].Value ) );
 			}
 
 			lua.Run( 'RunConsoleCommand( "hostname", %s )', $scope.ServerSettingsSaved.hostname );
@@ -250,6 +252,7 @@ function UpdateServerSettings( sttngs )
 	sttngs.CheckBox = [];
 	sttngs.Numeric = [];
 	sttngs.Text = [];
+	sttngs.Choices = [];
 
 	sttngs.maxplayers = parseInt( sttngs.maxplayers );
 	sttngs.p2p_friendsonly = Number( sttngs.p2p_friendsonly ) == 1;
@@ -263,8 +266,11 @@ function UpdateServerSettings( sttngs )
 			var s = sttngs.settings[k];
 			if ( !s.text ) s.text = s.name;
 
-			if ( s.type == "CheckBox" ) { s.Value = s.Value == "1"; sttngs.CheckBox.push( s ); }
-			else if ( s.type == "Numeric" ) { sttngs.Numeric.push( s ); }
+			var sType = s.type.toLowerCase();
+
+			if ( sType == "checkbox" ) { s.Value = s.Value == "1"; sttngs.CheckBox.push( s ); }
+			else if ( sType == "numeric" ) { sttngs.Numeric.push( s ); }
+			else if ( sType == "choice" ) { sttngs.Choices.push( s ); }
 			else { sttngs.Text.push( s ); }
 		}
 	}
