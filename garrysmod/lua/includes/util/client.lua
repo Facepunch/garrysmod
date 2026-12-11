@@ -52,22 +52,48 @@ matproxy.Add( {
 
 local function RenderSpawnIcon_Prop( model, pos, middle, size )
 
-	if ( size < 900 ) then
-		size = size * ( 1 - ( size / 900 ) )
-	else
-		size = size * ( 1 - ( size / 4096 ) )
+	-- A narrow FOV pushes the camera farther back during the bounds fit, reducing perspective.
+	-- Increase FOV with size to prevent large models pushing the camera outside of FarZ
+	local fov = 5 + math.min( size * 0.01, 90 )
+
+	local mn, mx = model:GetRenderBounds()
+	local center = model:LocalToWorld( ( mn + mx ) * 0.5 )
+	local ViewAngle = Angle( 25, 220, 0 )
+	local forward, right, up = ViewAngle:Forward(), ViewAngle:Right(), ViewAngle:Up()
+
+	-- A square icon has the same half-angle on both axes. Leave a small border.
+	local slope = math.tan( math.rad( fov * 0.5 ) ) -- * 0.98
+
+	local left, rightEdge = -math.huge, math.huge
+	local bottom, top = -math.huge, math.huge
+	local minDepth, maxDepth = math.huge, -math.huge
+	for i = 0, 1 do
+		for j = 0, 1 do
+			for k = 0, 1 do
+				local corner = Vector( i == 0 and mn.x or mx.x, j == 0 and mn.y or mx.y, k == 0 and mn.z or mx.z )
+				local offset = model:LocalToWorld( corner ) - center
+				local x, y, depth = offset:Dot( right ), offset:Dot( up ), offset:Dot( forward )
+
+				-- At distance d, each corner has (d + depth) * slope of room per axis.
+				left = math.max( left, x - depth * slope )
+				rightEdge = math.min( rightEdge, x + depth * slope )
+				bottom = math.max( bottom, y - depth * slope )
+				top = math.min( top, y + depth * slope )
+				minDepth = math.min( minDepth, depth )
+				maxDepth = math.max( maxDepth, depth )
+			end
+		end
 	end
 
-	size = math.Clamp( size, 5, 1000 )
+	local depthMargin = math.max( ( maxDepth - minDepth ) * 0.01, 0.2 )
+	local distance = math.max( ( left - rightEdge ) / ( 2 * slope ), ( bottom - top ) / ( 2 * slope ), depthMargin - minDepth )
+	local ViewPos = center + right * ( ( left + rightEdge ) * 0.5 ) + up * ( ( bottom + top ) * 0.5 ) - forward * distance
 
-	local ViewAngle = Angle( 25, 220, 0 )
-	local ViewPos = pos + ViewAngle:Forward() * size * -15
 	local view = {}
-
-	view.fov		= 4 + size * 0.04
-	view.origin		= ViewPos + middle
-	view.znear		= 1
-	view.zfar		= ViewPos:Distance( pos ) + size * 2
+	view.fov		= fov
+	view.origin		= ViewPos
+	view.znear		= ( distance + minDepth ) * 0.5
+	view.zfar		= distance + maxDepth + depthMargin
 	view.angles		= ViewAngle
 
 	return view
@@ -81,8 +107,8 @@ local function RenderSpawnIcon_Ragdoll( model, pos, middle, size )
 
 	local ViewAngle = at.Ang + Angle( -10, 160, 0 )
 	local ViewPos = at.Pos + ViewAngle:Forward() * -60 + ViewAngle:Up() * -2
-	local view = {}
 
+	local view = {}
 	view.fov		= 10
 	view.origin		= ViewPos
 	view.znear		= 0.1
@@ -103,8 +129,8 @@ local function RenderSpawnIcon_Ragdoll_Head( model, pos, middle, size )
 
 	local ViewAngle = at.Ang + Angle( -10, 160, 0 )
 	local ViewPos = at.Pos + ViewAngle:Forward() * -67 + ViewAngle:Up() * -7 + ViewAngle:Right() * 1.5
-	local view = {}
 
+	local view = {}
 	view.fov		= 10
 	view.origin		= ViewPos
 	view.znear		= 0.1
@@ -124,8 +150,8 @@ local function RenderSpawnIcon_Ragdoll_Facemask( model, pos, middle, size )
 	ViewAngle:RotateAroundAxis( ViewAngle:Right(), -10 )
 	ViewAngle:RotateAroundAxis( ViewAngle:Up(), 160 )
 	local ViewPos = at.Pos + ViewAngle:Forward() * -67 + ViewAngle:Up() * -2 + ViewAngle:Right() * -1
-	local view = {}
 
+	local view = {}
 	view.fov		= 10
 	view.origin		= ViewPos
 	view.znear		= 0.1
@@ -143,8 +169,8 @@ local function RenderSpawnIcon_Ragdoll_Forward( model, pos, middle, size )
 
 	local ViewAngle = at.Ang + Angle( 10, -20, 0 )
 	local ViewPos = at.Pos + ViewAngle:Forward() * -67 + ViewAngle:Up() * -1 + ViewAngle:Right() * 2.5
-	local view = {}
 
+	local view = {}
 	view.fov		= 10
 	view.origin		= ViewPos
 	view.znear		= 0.1
@@ -159,8 +185,8 @@ local function RenderSpawnIcon_DOD( model, pos, middle, size )
 
 	local ViewAngle = Angle( 0, 160, 0 )
 	local ViewPos = pos + ViewAngle:Forward() * -67 + ViewAngle:Up() * 30 + ViewAngle:Right() * 2.5
-	local view = {}
 
+	local view = {}
 	view.fov		= 10
 	view.origin		= ViewPos + middle
 	view.znear		= 1
@@ -175,8 +201,8 @@ local function RenderSpawnIcon_CS( model, pos, middle, size )
 
 	local ViewAngle = Angle( 0, 160, 0 )
 	local ViewPos = pos + ViewAngle:Forward() * -70 + ViewAngle:Up() * 32.4 + ViewAngle:Right() * 1.5
-	local view = {}
 
+	local view = {}
 	view.fov		= 10
 	view.origin		= ViewPos + middle
 	view.znear		= 1
@@ -191,8 +217,8 @@ local function RenderSpawnIcon_Special( model, pos, middle, size, x, y, z )
 
 	local ViewAngle = Angle( 15, 140, 0 )
 	local ViewPos = pos + ViewAngle:Forward() * x + ViewAngle:Up() * y + ViewAngle:Right() * z
-	local view = {}
 
+	local view = {}
 	view.fov		= 20
 	view.origin		= ViewPos + middle
 	view.znear		= 1
@@ -257,8 +283,8 @@ function PositionSpawnIcon( model, pos, noAngles )
 		return RenderSpawnIcon_Ragdoll_Forward( model, pos, middle, size )
 	end
 
-	-- View models
-	if ( model:SelectWeightedSequence( ACT_VM_IDLE ) >= 0 /*and model:SelectWeightedSequence( ACT_VM_DRAW ) >= 0*/ and !string.find( ModelName, "/w_" ) ) then
+	-- View models. They typically have multiple sequences and have ACT_VM_IDLE
+	if ( model:GetSequenceCount() > 1 and model:SelectWeightedSequence( ACT_VM_IDLE ) >= 0 /*and model:SelectWeightedSequence( ACT_VM_DRAW ) >= 0*/ and !string.find( ModelName, "/w_" ) ) then
 		return RenderSpawnIcon_ViewModel( model, pos, middle, size )
 	end
 
