@@ -548,6 +548,12 @@ local function InternalSpawnNPC( NPCData, ply, Position, Normal, Class, Equipmen
 		if ( v == Equipment ) then valid = true break end
 	end
 
+	-- Check if this player is allowed to spawn this weapon normally
+	if ( valid && Equipment && Equipment != "none" && !isAdmin ) then
+		local swep = list.GetEntry( "Weapon", Equipment )
+		if ( swep && swep.AdminOnly ) then valid = false end
+	end
+
 	if ( Equipment && Equipment != "none" && valid ) then
 		NPC:SetKeyValue( "additionalequipment", Equipment )
 		NPC.Equipment = Equipment
