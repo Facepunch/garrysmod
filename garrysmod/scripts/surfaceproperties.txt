@@ -1337,6 +1337,11 @@
 
 "gmod_silent"
 {
+	"stepleft"	"DoorSound.Null"
+	"stepright"	"DoorSound.Null"
+	"bulletimpact"	"DoorSound.Null"
+	"scraperough"	"DoorSound.Null"
+	"scrapesmooth"	"DoorSound.Null"
 	"impacthard"	"DoorSound.Null"
 	"impactsoft"	"DoorSound.Null"
 
