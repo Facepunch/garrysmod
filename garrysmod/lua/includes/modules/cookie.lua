@@ -95,6 +95,10 @@ end
 -- Get a String Value
 function GetString( name, default )
 
+	if ( name == nil ) then
+		error( "bad argument #1 to 'cookie.GetString' (string expected, got " .. type( name ) .. ")", 2 )
+	end
+
 	local val = GetCache( name )
 	if ( !val ) then return default end
 
@@ -104,6 +108,10 @@ end
 
 -- Get a Number Value
 function GetNumber( name, default )
+
+	if ( name == nil ) then
+		error( "bad argument #1 to 'cookie.GetNumber' (string expected, got " .. type( name ) .. ")", 2 )
+	end
 
 	local val = GetCache( name )
 	if ( !val ) then return default end
@@ -115,6 +123,10 @@ end
 -- Delete a Value
 function Delete( name )
 
+	if ( name == nil ) then
+		error( "bad argument #1 to 'cookie.Delete' (string expected, got " .. type( name ) .. ")", 2 )
+	end
+
 	CachedEntries[ name ] = nil
 	BufferedQueue[ name ] = false
 
@@ -124,6 +136,10 @@ end
 
 -- Set a Value
 function Set( name, value )
+
+	if ( name == nil ) then
+		error( "bad argument #1 to 'cookie.Set' (string expected, got " .. type( name ) .. ")", 2 )
+	end
 
 	SetCache( name, value )
 
