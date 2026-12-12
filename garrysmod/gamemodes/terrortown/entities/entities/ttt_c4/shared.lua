@@ -172,7 +172,7 @@ function ENT:SphereDamage(dmgowner, center, radius)
    local diff = nil
    local dmg = 0
    for _, ent in player.Iterator() do
-      if IsValid(ent) and ent:Team() == TEAM_TERROR then
+      if IsValid(ent) and ent:IsTerror() then
 
          -- dot of the difference with itself is distance squared
          diff = center - ent:GetPos()
