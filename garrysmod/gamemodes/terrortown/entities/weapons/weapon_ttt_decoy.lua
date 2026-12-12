@@ -7,7 +7,7 @@ if CLIENT then
    SWEP.PrintName          = "decoy_name"
    SWEP.Slot               = 7
 
-   SWEP.ViewModelFOV       = 90
+   SWEP.ViewModelFOV       = 10
    SWEP.ViewModelFlip      = false
    SWEP.DrawCrosshair      = false
 
