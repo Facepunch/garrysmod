@@ -548,6 +548,12 @@ local function InternalSpawnNPC( NPCData, ply, Position, Normal, Class, Equipmen
 		if ( v == Equipment ) then valid = true break end
 	end
 
+	-- Check if this player is allowed to spawn this weapon normally
+	if ( valid && Equipment && Equipment != "none" && !isAdmin ) then
+		local swep = list.GetEntry( "Weapon", Equipment )
+		if ( swep && swep.AdminOnly ) then valid = false end
+	end
+
 	if ( Equipment && Equipment != "none" && valid ) then
 		NPC:SetKeyValue( "additionalequipment", Equipment )
 		NPC.Equipment = Equipment
@@ -753,7 +759,7 @@ local function CanPlayerSpawnSENT( ply, EntityName )
 		-- Is the entity spawnable?
 		local EntTable = list.GetEntry( "SpawnableEntities", EntityName )
 		if ( !EntTable ) then ReportErrorToPlayer( ply, "bad_sent" ) return false end
-		if ( EntTable.AdminOnly && !isAdmin ) then ReportErrorToPlayer( ply, "bad_sent" ) return false end
+		if ( EntTable.AdminOnly && !isAdmin ) then ReportErrorToPlayer( ply, "admin" ) return false end
 		return true
 
 	end
@@ -911,6 +917,7 @@ function CCGiveSWEP( ply, command, arguments )
 	-- You're not allowed to spawn this!
 	local isAdmin = ply:IsAdmin() or game.SinglePlayer()
 	if ( ( !swep.Spawnable && !isAdmin ) or ( swep.AdminOnly && !isAdmin ) ) then
+		ReportErrorToPlayer( ply, "admin" )
 		return
 	end
 
@@ -1096,6 +1103,10 @@ function Spawn_Vehicle( ply, vname, tr )
 	-- Is it a valid vehicle to be spawning..
 	local vehicle = list.GetEntry( "Vehicles", vname )
 	if ( !vehicle ) then ReportErrorToPlayer( ply, "bad_vehicle" ) return end
+
+	-- You're not allowed to spawn this!
+	local isAdmin = ply:IsAdmin() or game.SinglePlayer()
+	if ( vehicle.AdminOnly && !isAdmin ) then ReportErrorToPlayer( ply, "admin" ) return end
 
 	if ( !tr ) then tr = GetSpawnTrace( ply ) end
 

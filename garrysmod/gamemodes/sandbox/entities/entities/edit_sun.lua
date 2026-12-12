@@ -37,10 +37,11 @@ end
 
 function ENT:SetupDataTables()
 
-	self:NetworkVar( "Float", 0, "SunSize", { KeyName = "sunsize", Edit = { type = "Float", min = 0, max = 100, order = 1 } } )
-	self:NetworkVar( "Float", 1, "OverlaySize", { KeyName = "overlaysize", Edit = { type = "Float", min = 0, max = 200, order = 2 } } )
-	self:NetworkVar( "Vector", 0, "SunColor", { KeyName = "suncolor", Edit = { type = "VectorColor", order = 3 } } )
-	self:NetworkVar( "Vector", 1, "OverlayColor", { KeyName = "overlaycolor", Edit = { type = "VectorColor", order = 4 } } )
+	self:NetworkVar( "Float", 0, "SunSize", { KeyName = "sunsize", Edit = { title = "Sun Size", category = "Sun", type = "Float", min = 0, max = 100, order = 1 } } )
+	self:NetworkVar( "Vector", 0, "SunColor", { KeyName = "suncolor", Edit = { title = "Sun Color", category = "Sun", type = "VectorColor", order = 3 } } )
+
+	self:NetworkVar( "Float", 1, "OverlaySize", { KeyName = "overlaysize", Edit = { title = "Sun Overlay Size", category = "Sun Overlay", type = "Float", min = 0, max = 200, order = 2 } } )
+	self:NetworkVar( "Vector", 1, "OverlayColor", { KeyName = "overlaycolor", Edit = { title = "Sun Overlay Color", category = "Sun Overlay", type = "VectorColor", order = 4 } } )
 
 	if ( SERVER ) then
 

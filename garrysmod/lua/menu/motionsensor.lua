@@ -12,8 +12,8 @@ local function DrawColorBox()
 	if ( !mat ) then return end
 
 	local size = sensor_color_scale:GetFloat()
-	local w = 640 * size
-	local h = 480 * size
+	local w = math.ceil( 640 * size )
+	local h = math.ceil( 480 * size )
 
 	local x = sensor_color_x:GetInt()
 	if ( x < 0 ) then
@@ -34,7 +34,10 @@ local function DrawColorBox()
 	--
 	if ( vgui.CursorVisible() ) then
 		local mx, my = input.GetCursorPos()
-		local dist = Vector( mx, my, 0 ):Distance( Vector( x + w * 0.5, y + h * 0.5, 0 ) )
+		--local dist = Vector( mx, my, 0 ):Distance( Vector( x + w * 0.5, y + h * 0.5, 0 ) )
+		local dx = mx - ( x + w * 0.5 )
+		local dy = my - ( y + h * 0.5 )
+		local dist = math.sqrt( dx * dx + dy * dy )
 		alpha = math.Clamp( alpha - ( 512 - dist ), 10, 255 )
 	end
 

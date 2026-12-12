@@ -9,32 +9,42 @@ ENT.DisableDuplicator = true
 --
 function ENT:UpdateTransmitState() return TRANSMIT_ALWAYS end
 
+-- Helper to reduce copy paste of the key names
+local function _EDIT_GEN( keyName, editType, category, title, order, extra )
+	local base = { KeyName = keyName, Edit = { type = editType, category = category, order = order, title = title } }
+	if ( extra ) then table.Merge( base.Edit, extra ) end
+	return base
+end
+
 --
 -- Networked / Saved Data
 --
 function ENT:SetupDataTables()
 
-	self:NetworkVar( "Vector", 0, "TopColor", { KeyName = "topcolor", Edit = { type = "VectorColor", category = "Main", order = 1 } } )
-	self:NetworkVar( "Vector", 1, "BottomColor", { KeyName = "bottomcolor", Edit = { type = "VectorColor", category = "Main", title = "Color Bottom", order = 2 } } )
-	self:NetworkVar( "Float", 0, "FadeBias", { KeyName = "fadebias", Edit = { type = "Float", category = "Main", min = 0, max = 1, order = 3 } } )
+	local cat = "Main"
+	self:NetworkVar( "Vector", 0, "TopColor",		_EDIT_GEN( "topcolor", "VectorColor", cat, "Top Color", 1 ) )
+	self:NetworkVar( "Vector", 1, "BottomColor",	_EDIT_GEN( "bottomcolor", "VectorColor", cat, "Bottom Color", 2 ) )
+	self:NetworkVar( "Float", 0, "FadeBias",		_EDIT_GEN( "fadebias", "Float", cat, "Fade Bias", 3, { min = 0, max = 1 } ) )
+	self:NetworkVar( "Float", 1, "HDRScale",		_EDIT_GEN( "hdrscale", "Float", cat, "HDR Scale", 4, { min = 0, max = 1 } ) )
 
-	self:NetworkVar( "Float", 4, "SunSize", { KeyName = "sunsize", Edit = { type = "Float", min = 0, max = 10, category = "Sun" } } )
-	self:NetworkVar( "Vector", 2, "SunNormal", { KeyName = "sunnormal" } ) -- No editing this - it's for coders only
-	self:NetworkVar( "Vector", 3, "SunColor", { KeyName = "suncolor", Edit = { type = "VectorColor", category = "Sun" } } )
+	cat = "Sun Glow"
+	self:NetworkVar( "Float", 4, "SunSize",			_EDIT_GEN( "sunsize", "Float", cat, "Sun Glow Size", nil, { min = 0, max = 10 } ) )
+	self:NetworkVar( "Vector", 2, "SunNormal",		{ KeyName = "sunnormal" } ) -- No editing this - it's for coders only
+	self:NetworkVar( "Vector", 3, "SunColor",		_EDIT_GEN( "suncolor", "VectorColor", cat, "Sun Glow Color" ) )
 
-	self:NetworkVar( "Float", 2, "DuskScale", { KeyName = "duskscale", Edit = { type = "Float", min = 0, max = 1, category = "Dusk" } } )
-	self:NetworkVar( "Float", 3, "DuskIntensity", { KeyName = "duskintensity", Edit = { type = "Float", min = 0, max = 10, category = "Dusk" } } )
-	self:NetworkVar( "Vector", 4, "DuskColor", { KeyName = "duskcolor", Edit = { type = "VectorColor", category = "Dusk" } } )
+	cat = "Dusk"
+	self:NetworkVar( "Float", 2, "DuskScale",		_EDIT_GEN( "duskscale", "Float", cat, "Dusk Scale", nil, { min = 0, max = 1 } ) )
+	self:NetworkVar( "Float", 3, "DuskIntensity",	_EDIT_GEN( "duskintensity", "Float", cat, "Dusk Intensity", nil, { min = 0, max = 10 } ) )
+	self:NetworkVar( "Vector", 4, "DuskColor",		_EDIT_GEN( "duskcolor", "VectorColor", cat, "Dusk Color" ) )
 
-	self:NetworkVar( "Bool", 0, "DrawStars", { KeyName = "drawstars", Edit = { type = "Boolean", category = "Stars", order = 10 } } )
-	self:NetworkVar( "String", 0, "StarTexture", { KeyName = "startexture", Edit = { type = "Texture", group = "Stars", category = "Stars", order = 11 } } )
+	cat = "Stars/Clouds"
+	self:NetworkVar( "Bool", 0, "DrawStars",		_EDIT_GEN( "drawstars", "Boolean", cat, "Draw Stars", 10 ) )
+	self:NetworkVar( "String", 0, "StarTexture",	_EDIT_GEN( "startexture", "Texture", cat, "Star Texture", 11 ) )
 
-	self:NetworkVar( "Int", 0, "StarLayers", { KeyName = "starlayers", Edit = { type = "Int", min = 1, max = 3, category = "Stars", order = 12 } } )
-	self:NetworkVarElement( "Angle", 0, "p", "StarScale", { KeyName = "starscale", Edit = { type = "Float", min = 0, max = 5, category = "Stars", order = 13 } } )
-	self:NetworkVarElement( "Angle", 0, "y", "StarFade", { KeyName = "starfade", Edit = { type = "Float", min = 0, max = 5, category = "Stars", order = 14 } } )
-	self:NetworkVarElement( "Angle", 0, "r", "StarSpeed", { KeyName = "starspeed", Edit = { type = "Float", min = 0, max = 2, category = "Stars", order = 15 } } )
-
-	self:NetworkVar( "Float", 1, "HDRScale", { KeyName = "hdrscale", Edit = { type = "Float", category = "Main", min = 0, max = 1, order = 4 } } )
+	self:NetworkVar( "Int", 0, "StarLayers",		_EDIT_GEN( "starlayers", "Int", cat, "Star Layers", 12, { min = 1, max = 3 } ) )
+	self:NetworkVarElement( "Angle", 0, "p", "StarScale",	_EDIT_GEN( "starscale", "Float", cat, "Star Scale", 13, { min = 0, max = 5 } ) )
+	self:NetworkVarElement( "Angle", 0, "y", "StarFade",	_EDIT_GEN( "starfade", "Float", cat, "Star Fade", 14, { min = 0, max = 5 } ) )
+	self:NetworkVarElement( "Angle", 0, "r", "StarSpeed",	_EDIT_GEN( "starspeed", "Float", cat, "Star Speeds", 15, { min = 0, max = 2 } ) )
 
 	--
 	-- Entity defaults

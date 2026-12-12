@@ -195,12 +195,22 @@ function FireProblemFromEngine( id, severity, params )
 		local text = params
 		FireProblem( { id = id .. params, text = text, severity = severity, type = "config" } )
 	else
-		-- missing_addon_file
-		-- addon_download_failed = title;reason
+		--[[ Expected IDs:
+		Addons:
+			missing_addon_file
+			addon_download_failed = title;reason
+		Other:
+			sqlite_bad_db_file = filename
+			sqlite_corrupt_db = filename
+		]]
+
 		local text = language.GetPhrase( "problem." .. id )
 		text = text:format( unpack( string.Split( params, ";" ) ) )
 
-		FireProblem( { id = id .. params, text = text, severity = severity, type = "addons" } )
+		local group = "other"
+		if ( string.find( id, "addon", nil, true ) ) then group = "addons" end
+
+		FireProblem( { id = id .. params, text = text, severity = severity, type = group } )
 	end
 end
 
