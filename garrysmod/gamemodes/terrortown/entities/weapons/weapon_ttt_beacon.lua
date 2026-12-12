@@ -87,7 +87,7 @@ function SWEP:BeaconDrop()
       local vsrc = ply:GetShootPos()
       local vang = ply:GetAimVector()
       local vvel = ply:GetVelocity()
-      
+
       local vthrow = vvel + vang * 200
 
       local beacon = ents.Create("ttt_beacon")
@@ -97,7 +97,7 @@ function SWEP:BeaconDrop()
          beacon:Spawn()
 
          beacon:PointAtEntity(ply)
-         
+
          local ang = beacon:GetAngles()
          ang:RotateAroundAxis(ang:Right(), 90)
          beacon:SetAngles(ang)
@@ -106,7 +106,7 @@ function SWEP:BeaconDrop()
          local phys = beacon:GetPhysicsObject()
          if IsValid(phys) then
             phys:SetVelocity(vthrow)
-         end   
+         end
 
          self:PlacedBeacon()
       end
@@ -202,9 +202,8 @@ if CLIENT then
    end
 end
 
-function SWEP:Deploy()
-   self:GetOwner():DrawViewModel(false)
-   return true
+function SWEP:ShouldDrawViewModel()
+   return false
 end
 
 function SWEP:DrawWorldModel(flags)

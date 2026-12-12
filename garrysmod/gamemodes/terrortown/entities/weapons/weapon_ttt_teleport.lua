@@ -329,12 +329,8 @@ if CLIENT then
    end
 end
 
-function SWEP:Deploy()
-   if SERVER and IsValid(self:GetOwner()) then
-      self:GetOwner():DrawViewModel(false)
-   end
-
-   return true
+function SWEP:ShouldDrawViewModel()
+   return false
 end
 
 function SWEP:ShootEffects() end
