@@ -163,7 +163,7 @@ function plymeta:ResetRoundFlags()
 
    -- communication
    self.mute_team = -1
-   self.traitor_gvoice = false
+   self.traitor_gvoice = true
 
    self:SetNWBool("disguised", false)
 

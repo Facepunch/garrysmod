@@ -60,7 +60,7 @@ include("player.lua")
 -- Round times
 CreateConVar("ttt_roundtime_minutes", "10", FCVAR_NOTIFY)
 CreateConVar("ttt_preptime_seconds", "30", FCVAR_NOTIFY)
-CreateConVar("ttt_posttime_seconds", "30", FCVAR_NOTIFY)
+local posttime_seconds = CreateConVar("ttt_posttime_seconds", "30", FCVAR_NOTIFY)
 CreateConVar("ttt_firstpreptime", "60", FCVAR_NOTIFY)
 
 -- Haste mode
@@ -493,15 +493,10 @@ function PrepareRound()
 
    timer.Create("prep2begin", ptime, 1, BeginRound)
 
-   -- Mute for a second around traitor selection, to counter a dumb exploit
-   -- related to traitor's mics cutting off for a second when they're selected.
-   timer.Create("selectmute", ptime - 1, 1, function() MuteForRestart(true) end)
-
    LANG.Msg("round_begintime", {num = ptime})
    SetRoundState(ROUND_PREP)
 
-   -- Undo the roundrestart mute, though they will once again be muted for the
-   -- selectmute timer.
+   -- Undo the roundrestart mute.
    timer.Create("restartmute", 1, 1, function() MuteForRestart(false) end)
 
    net.Start("TTT_ClearClientState") net.Broadcast()
@@ -670,7 +665,6 @@ function BeginRound()
    -- Start the win condition check timer
    StartWinChecks()
    StartNameChangeChecks()
-   timer.Create("selectmute", 1, 1, function() MuteForRestart(false) end)
 
    GAMEMODE.DamageLog = {}
    GAMEMODE.RoundStartTime = CurTime()
@@ -727,6 +721,9 @@ function CheckForMapSwitch()
       LANG.Msg("limit_left", {num = rounds_left,
                               time = math.ceil(time_left / 60),
                               mapname = nextmap})
+
+      local ptime = math.max(5, posttime_seconds:GetInt())
+      timer.Create("restartmute", ptime - 1, 1, function() MuteForRestart(true) end)
    end
 end
 
@@ -736,14 +733,12 @@ function EndRound(type)
    -- first handle round end
    SetRoundState(ROUND_POST)
 
-   local ptime = math.max(5, GetConVar("ttt_posttime_seconds"):GetInt())
+   local ptime = math.max(5, posttime_seconds:GetInt())
    LANG.Msg("win_showreport", {num = ptime})
    timer.Create("end2prep", ptime, 1, PrepareRound)
 
    -- Piggyback on "round end" time global var to show end of phase timer
    SetRoundEnd(CurTime() + ptime)
-
-   timer.Create("restartmute", ptime - 1, 1, function() MuteForRestart(true) end)
 
    -- Stop checking for wins
    StopWinChecks()
