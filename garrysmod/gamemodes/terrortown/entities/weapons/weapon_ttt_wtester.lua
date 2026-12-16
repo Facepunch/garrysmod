@@ -783,13 +783,16 @@ end
 
 function SWEP:Deploy()
    if SERVER and IsValid(self:GetOwner()) then
-      self:GetOwner():DrawViewModel(false)
       self:GetOwner().scanner_weapon = self
    end
    return true
 end
 
 if CLIENT then
+   function SWEP:ShouldDrawViewModel()
+      return false
+   end
+
    function SWEP:DrawWorldModel(flags)
       if not IsValid(self:GetOwner()) then
          self:DrawModel(flags)

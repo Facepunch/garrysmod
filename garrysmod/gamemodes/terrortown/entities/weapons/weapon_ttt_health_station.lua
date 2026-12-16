@@ -69,7 +69,7 @@ function SWEP:HealthDrop()
       local vsrc = ply:GetShootPos()
       local vang = ply:GetAimVector()
       local vvel = ply:GetVelocity()
-      
+
       local vthrow = vvel + vang * 200
 
       local health = ents.Create("ttt_health_station")
@@ -83,7 +83,7 @@ function SWEP:HealthDrop()
          local phys = health:GetPhysicsObject()
          if IsValid(phys) then
             phys:SetVelocity(vthrow)
-         end   
+         end
          self:Remove()
 
          self.Planted = true
@@ -112,11 +112,8 @@ if CLIENT then
    end
 end
 
-function SWEP:Deploy()
-   if SERVER and IsValid(self:GetOwner()) then
-      self:GetOwner():DrawViewModel(false)
-   end
-   return true
+function SWEP:ShouldDrawViewModel()
+   return false
 end
 
 function SWEP:DrawWorldModel()

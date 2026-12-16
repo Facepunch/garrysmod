@@ -95,7 +95,7 @@ function SWEP:DropDevice()
       local vsrc = ply:GetShootPos()
       local vang = ply:GetAimVector()
       local vvel = ply:GetVelocity()
-      
+
       local vthrow = vvel + vang * 200
 
       cse = ents.Create("ttt_cse_proj")
@@ -123,6 +123,10 @@ function SWEP:DropDevice()
 end
 
 if CLIENT then
+   function SWEP:ShouldDrawViewModel()
+      return false
+   end
+
    function SWEP:Initialize()
       self:AddHUDHelp("vis_help_pri", nil, true)
 

@@ -71,7 +71,7 @@ function SWEP:RadioDrop()
       local vsrc = ply:GetShootPos()
       local vang = ply:GetAimVector()
       local vvel = ply:GetVelocity()
-      
+
       local vthrow = vvel + vang * 200
 
       local radio = ents.Create("ttt_radio")
@@ -84,7 +84,7 @@ function SWEP:RadioDrop()
          local phys = radio:GetPhysicsObject()
          if IsValid(phys) then
             phys:SetVelocity(vthrow)
-         end   
+         end
          self:Remove()
 
          self.Planted = true
@@ -161,11 +161,8 @@ end
 -- Invisible, same hacks as holstered weapon
 
 
-function SWEP:Deploy()
-   if SERVER and IsValid(self:GetOwner()) then
-      self:GetOwner():DrawViewModel(false)
-   end
-   return true
+function SWEP:ShouldDrawViewModel()
+   return false
 end
 
 function SWEP:DrawWorldModel()

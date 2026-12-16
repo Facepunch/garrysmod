@@ -86,11 +86,8 @@ function SWEP:Reload()
    return false
 end
 
-function SWEP:Deploy()
-   if SERVER and IsValid(self:GetOwner()) then
-      self:GetOwner():DrawViewModel(false)
-   end
-   return true
+function SWEP:ShouldDrawViewModel()
+   return false
 end
 
 

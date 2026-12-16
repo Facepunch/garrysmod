@@ -92,8 +92,6 @@ function SWEP:SetZoom(level)
    if SERVER then
       self.dt.zoom = level
       self:GetOwner():SetFOV(self.ZoomLevels[level], 0.3)
-
-      self:GetOwner():DrawViewModel(false)
    end
 end
 
@@ -107,22 +105,19 @@ function SWEP:CycleZoom()
 end
 
 function SWEP:PreDrop()
-    self:SetZoom(1)
-    self.dt.processing = false
-    return self.BaseClass.PreDrop(self)
+   self:SetZoom(1)
+   self.dt.processing = false
+   return self.BaseClass.PreDrop(self)
 end
 
 function SWEP:Holster()
-    self:SetZoom(1)
-    self.dt.processing = false
-    return true
+   self:SetZoom(1)
+   self.dt.processing = false
+   return true
 end
 
-function SWEP:Deploy()
-   if SERVER and IsValid(self:GetOwner()) then
-      self:GetOwner():DrawViewModel(false)
-   end
-   return true
+function SWEP:ShouldDrawViewModel()
+   return false
 end
 
 
@@ -178,7 +173,7 @@ if CLIENT then
 
       return self.BaseClass.Initialize(self)
    end
-   
+
    local T = LANG.GetTranslation
    function SWEP:DrawHUD()
       self:DrawHelp()
