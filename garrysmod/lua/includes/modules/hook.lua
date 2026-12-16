@@ -7,6 +7,8 @@ local isbool = isbool
 local IsValid = IsValid
 local type = type
 local ErrorNoHaltWithStack = ErrorNoHaltWithStack
+local ProtectedCall = ProtectedCall
+local xpcall = xpcall
 
 module( "hook" )
 
@@ -76,12 +78,15 @@ function Run( name, ... )
 	return Call( name, currentGM, ... )
 end
 
-
 --[[---------------------------------------------------------
-    Name: Run
+    Name: Call
     Args: string hookName, table gamemodeTable, vararg args
     Desc: Calls hooks associated with the hook name.
 -----------------------------------------------------------]]
+local function ProtectGamemodeFunction( ok, ... )
+	if ( ok ) then return ... end
+end
+
 function Call( name, gm, ... )
 
 	--
@@ -90,7 +95,7 @@ function Call( name, gm, ... )
 	local HookTable = Hooks[ name ]
 	if ( HookTable != nil ) then
 
-		local a, b, c, d, e, f
+		local _, a, b, c, d, e, f
 
 		for k, v in pairs( HookTable ) do
 
@@ -99,7 +104,7 @@ function Call( name, gm, ... )
 				--
 				-- If it's a string, it's cool
 				--
-				a, b, c, d, e, f = v( ... )
+				_, a, b, c, d, e, f = xpcall( v, ErrorNoHaltWithStack, ... )
 
 			else
 
@@ -111,7 +116,7 @@ function Call( name, gm, ... )
 					--
 					-- If the object is valid - pass it as the first argument (self)
 					--
-					a, b, c, d, e, f = v( k, ... )
+					_, a, b, c, d, e, f = xpcall( v, ErrorNoHaltWithStack, k, ... )
 				else
 					--
 					-- If the object has become invalid - remove it
@@ -138,6 +143,73 @@ function Call( name, gm, ... )
 	local GamemodeFunction = gm[ name ]
 	if ( GamemodeFunction == nil ) then return end
 
-	return GamemodeFunction( gm, ... )
+	return ProtectGamemodeFunction( xpcall( GamemodeFunction, ErrorNoHaltWithStack, gm, ... ) )
 
+end
+
+--[[---------------------------------------------------------
+	Name: CallProtected
+	Args: string hookName, table gamemodeTable, vararg args. No return values.
+	Desc: Calls hooks associated with the hook name, but protected.
+-----------------------------------------------------------]]
+
+function CallProtected( name, gm, ... )
+
+	--
+	-- Run hooks
+	--
+	local HookTable = Hooks[ name ]
+	if ( HookTable != nil ) then
+
+		for k, v in pairs( HookTable ) do
+
+			if ( isstring( k ) ) then
+
+				--
+				-- If it's a string, it's cool
+				--
+				ProtectedCall( v, ... )
+
+			else
+
+				--
+				-- If the key isn't a string - we assume it to be an entity
+				-- Or panel, or something else that IsValid works on.
+				--
+				if ( IsValid( k ) ) then
+					--
+					-- If the object is valid - pass it as the first argument (self)
+					--
+					ProtectedCall( v, k, ... )
+				else
+					--
+					-- If the object has become invalid - remove it
+					--
+					HookTable[ k ] = nil
+				end
+			end
+
+		end
+	end
+
+	if ( !gm ) then return end
+
+	local GamemodeFunction = gm[ name ]
+	if ( GamemodeFunction == nil ) then return end
+
+	ProtectedCall( GamemodeFunction, gm, ... )
+end
+
+--[[---------------------------------------------------------
+	Name: RunProtected
+	Args: string hookName, vararg args. No return values.
+	Desc: Calls hooks associated with the hook name, but protected.
+-----------------------------------------------------------]]
+
+function RunProtected( name, ... )
+	if ( !currentGM ) then
+		currentGM = gmod and gmod.GetGamemode() or nil
+	end
+
+	return CallProtected( name, currentGM, ... )
 end
