@@ -65,7 +65,7 @@ function TOOL:LeftClick( trace )
 		trace.Entity.NumBackUp = numpad.OnUp( ply, key_bk, "Thruster_Off", trace.Entity, -1 )
 
 		trace.Entity.key = key
-		trace.Entity.key_bk = key_bk
+		trace.Entity.key_bck = key_bk
 		trace.Entity.force = force
 		trace.Entity.toggle = toggle
 		trace.Entity.effect = effect
