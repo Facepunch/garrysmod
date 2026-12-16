@@ -138,7 +138,7 @@ local function RoundStateChange(o, n)
 
    -- whatever round state we get, clear out the voice flags
    for k,v in player.Iterator() do
-      v.traitor_gvoice = false
+      v.traitor_gvoice = true
    end
 end
 
@@ -191,7 +191,7 @@ local function ReceiveRoleList()
          ply:SetRole(role)
 
          if ply:IsTraitor() then
-            ply.traitor_gvoice = false -- assume traitorchat by default
+            ply.traitor_gvoice = true -- assume global chat by default
          end
       end
    end
