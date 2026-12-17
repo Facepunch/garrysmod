@@ -5785,6 +5785,12 @@
 	]
 ]
 
+@PointClass base(prop_physics) studioprop() sphere(fademindist) sphere(fademaxdist) = prop_physics_respawnable :
+	"This class is the same as prop_physics, except it respawns after it breaks"
+[
+	RespawnTime(float) : "Respawn Time" : 60 : "Amount in seconds this prop will respawn after it breaks."
+]
+
 @PointClass base(BasePropPhysics, RenderFields) studioprop() sphere(radius) = prop_sphere : "A model with a spherical physics mesh."
 [
 	radius(float) : "Radius" : 12 : "How large the sphere's radius should be."
