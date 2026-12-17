@@ -860,6 +860,10 @@
 		"models/humans/group01/female_07.mdl" : "Female 6"
 		"models/humans/group01/male_cheaple.mdl" : "Cheaple Male 1"
 		"models/odessa.mdl" : "Odessa Cubbage"
+        "models/characters/hostage_01.mdl" : "CS:S Hostage 1"
+		"models/characters/hostage_02.mdl" : "CS:S Hostage 2"
+		"models/characters/hostage_03.mdl" : "CS:S Hostage 3"
+		"models/characters/hostage_04.mdl" : "CS:S Hostage 4"
 	]
 
 	ExpressionOverride(string) : "Facial expression override"
