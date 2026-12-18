@@ -800,11 +800,14 @@
 
 	additionalequipment(choices) : "Weapons" : "0" =
 	[
-		"weapon_smg1" : "SMG1"
-		"weapon_ar2" : "AR2"
-		"weapon_stunstick" : "Stun Stick"
-		"weapon_crowbar" : "Crow Bar"
+		"weapon_smg1" : "Submachine Gun"
+		"weapon_ar2" : "Pulse Rifle"
+		"weapon_stunstick" : "Stunstick"
+		"weapon_crowbar" : "Crowbar"
+        "weapon_pistol" : "Pistol"
+		"weapon_357" : ".357 Magnum Revolver"
 		"weapon_shotgun" : "Shotgun"
+        "weapon_crossbow" : "Resistance Crossbow"
 		"weapon_rpg" : "RPG"
 		"0" : "Nothing"
 	]
@@ -860,6 +863,10 @@
 		"models/humans/group01/female_07.mdl" : "Female 6"
 		"models/humans/group01/male_cheaple.mdl" : "Cheaple Male 1"
 		"models/odessa.mdl" : "Odessa Cubbage"
+        "models/characters/hostage_01.mdl" : "CS:S Hostage 1"
+		"models/characters/hostage_02.mdl" : "CS:S Hostage 2"
+		"models/characters/hostage_03.mdl" : "CS:S Hostage 3"
+		"models/characters/hostage_04.mdl" : "CS:S Hostage 4"
 	]
 
 	ExpressionOverride(string) : "Facial expression override"
@@ -1757,7 +1764,9 @@
 	additionalequipment(choices) : "Weapons" : "weapon_pistol" =
 	[
 		"weapon_pistol" : "Pistol"
-		"weapon_smg1" : "SMG1"
+        "weapon_357" : ".357 Magnum Revolver"
+		"weapon_smg1" : "Submachine Gun"
+        "weapon_ar2"  : "Pulse Rifle"
 		"weapon_stunstick" : "Stun Stick"
 		"weapon_shotgun" : "Shotgun"
 		"0" : "Nothing"
@@ -1833,6 +1842,9 @@
 	[
 		"weapon_alyxgun" : "Alyx Gun"
 		"weapon_shotgun" : "Shotgun"
+		"weapon_pistol" : "Pistol"
+		"weapon_smg1" : "Submachine Gun"
+		"weapon_ar2" : "Pulse Rifle"
 		"0" : "Nothing"
 	]
 
