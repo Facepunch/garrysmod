@@ -521,6 +521,9 @@ local function CC_UndoLast( pl, command, args )
 
 	local count = Do_Undo( last )
 
+	-- Blocked by GM:PreUndo, keep the entry
+	if ( count == nil ) then return end
+
 	net.Start( "Undo_Undone" )
 		net.WriteInt( lastk, 16 )
 	net.Send( pl )
@@ -553,8 +556,8 @@ local function CC_UndoNum( ply, command, args )
 
 	if ( !Can_Undo( ply, TheUndo ) ) then return end
 
-	-- Undo!
-	Do_Undo( TheUndo )
+	-- Undo! Keep the entry if it was blocked by GM:PreUndo
+	if ( Do_Undo( TheUndo ) == nil ) then return end
 
 	-- Notify the client UI that the undo happened
 	-- This is normally called by the deleted entity via SendUndoneMessage
