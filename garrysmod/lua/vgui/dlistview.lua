@@ -475,7 +475,7 @@ function PANEL:SortByColumns( c1, d1, c2, d2, c3, d3, c4, d4 )
 			return a:GetColumnText( c4 ) < b:GetColumnText( c4 )
 		end
 
-		return true
+		return false
 	end )
 
 	self:SetDirty( true )
